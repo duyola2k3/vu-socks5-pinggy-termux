@@ -91,6 +91,10 @@ Lưu ý: link cũ chết ngay khi đổi sang link mới, nên tool đang chạy
 
 Để nguyên Termux mở khi đang dùng. Tắt màn hình vẫn chạy nếu đã wake-lock + đã tắt tối ưu pin cho Termux (xem bên dưới).
 
+Lưu ý về link khi test: `bash test.sh` tự lấy link mới nhất lúc nó chạy, nên địa chỉ nó in ra có thể khác địa chỉ `bash status.sh` in ra trước đó vài phút — đó là đúng, vì link xoay cứ 5 phút. Tin vào địa chỉ `test.sh` in ra ở dòng `Dang test qua ...`.
+
+IP qua proxy bằng đúng IP thật của điện thoại cũng là đúng: proxy chạy trên chính điện thoại này, IP ra ngoài chính là IP 4G/WiFi của máy này. Muốn IP khác thì phải đổi mạng của điện thoại (bật/tắt 4G) hoặc dùng VPN Gate/V2Ray như bản Docker.
+
 ## Test nhanh 5 phút rồi tự tắt
 
 ```bash
@@ -106,6 +110,29 @@ bash status.sh   # xem địa chỉ public hiện tại + gost/pinggy còn chạ
 bash test.sh     # test qua proxy public xem IP ra ngoài là gì
 bash stop.sh     # dừng hết gost + socks5.py + tunnel Pinggy
 ```
+
+## Thông báo Telegram khi đổi link + IP thật (v1.4)
+
+Mỗi lần đổi link mới (cứ 5 phút), bot Telegram sẽ nhắn 1 tin: địa chỉ SOCKS5 mới, user, và **IP thật** của điện thoại lúc đó. Không điền token thì tính năng này tắt, proxy vẫn chạy bình thường.
+
+1. Mở Telegram, chat với **@BotFather**, gửi `/newbot`, đặt tên bot, copy token nó trả về.
+2. Chat với **@userinfobot**, nó trả về `Id` của bạn — đó là `CHAT_ID`.
+3. Trong Termux, sửa `config.env`:
+
+```
+BOT_TOKEN=<token BotFather tra ve>
+CHAT_ID=<Id userinfobot tra ve>
+```
+
+4. Chạy thử:
+
+```bash
+bash test-telegram.sh
+```
+
+Nếu Telegram nhận được tin test thì xong. Từ giờ mỗi lần đổi link, bot nhắn tin mới cho bạn — lấy link trong tin nhắn đó điền vào VMOS là luôn đúng link mới nhất, khỏi cần chạy `bash status.sh`.
+
+Lưu ý: **không gửi BOT_TOKEN qua chat cho ai.** Token nằm trong `config.env` trên điện thoại của bạn thôi.
 
 ## v1.2 / v1.3: bỏ gost, chỉ dùng socks5.py
 

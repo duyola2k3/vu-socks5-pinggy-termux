@@ -52,6 +52,13 @@ while true; do
     echo "$ADDR_MOI" > logs/dia-chi-hien-tai.txt
     echo "$(date '+%Y-%m-%d %H:%M:%S') $ADDR_MOI" >> logs/link-moi.log
     echo "LINK MOI: $ADDR_MOI (doi lai sau ${ROTATE_MINUTES} phut)"
+    # Thong bao Telegram (neu da dien BOT_TOKEN + CHAT_ID): link moi + IP that.
+    IP_THAT="$(curl -fsSL --max-time 10 https://api.ipify.org 2>/dev/null || echo 'khong lay duoc')"
+    bash telegram.sh "Vu SOCKS5 Pinggy: LINK MOI
+SOCKS5: ${ADDR_MOI}
+User: ${SOCKS_USER:-vu}
+IP that: ${IP_THAT}
+(doi lai sau ${ROTATE_MINUTES} phut)" &
   elif [ -n "$ADDR_MOI" ]; then
     echo "$ADDR_MOI" > logs/dia-chi-hien-tai.txt
   fi
