@@ -25,7 +25,7 @@ if [ -n "$ADDR" ]; then
   echo "SOCKS5:  $ADDR"
   echo "User:    ${SOCKS_USER:-vu}"
   echo "Pass:    ${SOCKS_PASS:-<xem trong config.env>}"
-  echo "Test:    curl --socks5-hostname ${SOCKS_USER:-vu}:${SOCKS_PASS:-pass}@$ADDR https://ifconfig.me"
+  echo "Test:    curl --socks5-hostname $ADDR --proxy-user ${SOCKS_USER:-vu}:<mat-khau> https://ifconfig.me"
   echo "Tu doi:  cu ${ROTATE_MINUTES} phut link tu doi 1 lan - chay lai bash status.sh (hoac bash lay-dia-chi.sh) de lay link moi."
   [ -f logs/link-moi.log ] && { echo "Lich su link:"; tail -3 logs/link-moi.log; }
 else

@@ -43,7 +43,14 @@ if [ ! -x bin/gost ]; then
     echo "CANH BAO: khong tai duoc gost. start.sh se tu dung socks5.py (Python) thay the."
   fi
 fi
-if [ -x bin/gost ]; then ./bin/gost -V 2>&1 | head -1 || true; else echo "gost: chua co, se dung socks5.py"; fi
+if [ -x bin/gost ]; then
+  if ./bin/gost -V 2>&1 | head -1; then
+    echo "gost: OK"
+  else
+    echo "CANH BAO: file bin/gost chay khong duoc (sai CPU hoac file hong) - xoa de start.sh dung socks5.py"
+    rm -f bin/gost
+  fi
+else echo "gost: chua co, se dung socks5.py"; fi
 
 echo "== 3. Kiem tra ssh (Pinggy dung SSH) =="
 ssh -V 2>&1 | head -1 || echo "CANH BAO: chua co ssh, chay: pkg install openssh"
