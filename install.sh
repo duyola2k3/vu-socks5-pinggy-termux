@@ -26,31 +26,13 @@ case "$ARCH" in
 esac
 echo "CPU: $ARCH -> $A"
 
-echo "== 2. Tai gost (SOCKS5 server) =="
-if [ ! -x bin/gost ]; then
-  GOST_URL="$(curl -fsSL https://api.github.com/repos/go-gost/gost/releases/latest 2>/dev/null \
-    | grep -o "https://[^\"]*linux_${A}\.tar\.gz" | head -1)"
-  if [ -z "$GOST_URL" ]; then
-    GOST_URL="https://github.com/go-gost/gost/releases/download/v3.3.3/gost_3.3.3_linux_${A}.tar.gz"
-    echo "Khong doc duoc API GitHub, dung ban co dinh: $GOST_URL"
-  else
-    echo "Gost moi nhat: $GOST_URL"
-  fi
-  if curl -fsSL "$GOST_URL" -o "$TMPDIR/gost.tar.gz"; then
-    tar -xzf "$TMPDIR/gost.tar.gz" -C bin gost 2>/dev/null || tar -xzf "$TMPDIR/gost.tar.gz" -C bin
-    chmod +x bin/gost 2>/dev/null || true
-  else
-    echo "CANH BAO: khong tai duoc gost. start.sh se tu dung socks5.py (Python) thay the."
-  fi
-fi
-if [ -x bin/gost ]; then
-  if ./bin/gost -V 2>&1 | head -1; then
-    echo "gost: OK"
-  else
-    echo "CANH BAO: file bin/gost chay khong duoc (sai CPU hoac file hong) - xoa de start.sh dung socks5.py"
-    rm -f bin/gost
-  fi
-else echo "gost: chua co, se dung socks5.py"; fi
+echo "== 2. SOCKS5 server: dung socks5.py (Python, co san) =="
+echo "Khong tai gost nua: binary gost release la ET_EXEC, Android/Termux"
+echo "chi chay file PIE nen bao loi 'has unexpected e_type: 2' va chet ngay."
+echo "socks5.py chay bang Python, khong can binary ngoai, du cho SOCKS5 co user/pass."
+# Neu may cu con sot file bin/gost hong thi xoa di cho sach.
+[ -x bin/gost ] && ! ./bin/gost -V >/dev/null 2>&1 && { echo "Xoa bin/gost cu (chay khong duoc tren Android)"; rm -f bin/gost; }
+python3 -m py_compile socks5.py kiem-tra-local.py && echo "socks5.py: OK"
 
 echo "== 3. Kiem tra ssh (Pinggy dung SSH) =="
 ssh -V 2>&1 | head -1 || echo "CANH BAO: chua co ssh, chay: pkg install openssh"

@@ -107,9 +107,11 @@ bash test.sh     # test qua proxy public xem IP ra ngoài là gì
 bash stop.sh     # dừng hết gost + socks5.py + tunnel Pinggy
 ```
 
-## v1.2: tự chuyển sang socks5.py nếu gost chết
+## v1.2 / v1.3: bỏ gost, chỉ dùng socks5.py
 
-Từ v1.2, `start.sh` thử gost trước, nếu gost chết hoặc không trả lời SOCKS5 thì tự chuyển sang `socks5.py` (Python) và in log gost ra màn hình — không còn cảnh tunnel nối mà SOCKS5 chết im như v1.0/v1.1 nữa. Test SOCKS5 local cũng không cần Internet nữa (gửi greeting SOCKS5, không curl https).
+Nguyên nhân gost chết đã tìm ra bằng `bash chan-doan.sh`: binary gost release là ET_EXEC, Android/Termux chỉ chạy file PIE nên báo lỗi `has unexpected e_type: 2` và chết ngay khi chạy. Gost không bao giờ chạy được trên điện thoại, không phải do mật khẩu hay do mạng.
+
+Từ v1.3, `install.sh` không tải gost nữa, `start.sh` kiểm tra `gost -V` trước — chạy không được thì xóa `bin/gost` và dùng thẳng `socks5.py` (Python, có sẵn, đủ cho SOCKS5 có user/pass). v1.2 đã có tự chuyển sang `socks5.py` khi gost chết. Test SOCKS5 local cũng không cần Internet nữa (gửi greeting SOCKS5, không curl https).
 
 Nếu vẫn không chạy, chỉ cần 1 lệnh chẩn đoán rồi chụp ảnh gửi:
 

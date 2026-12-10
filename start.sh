@@ -35,6 +35,13 @@ test_local() {
 
 echo "== SOCKS5 o 127.0.0.1:$SOCKS_PORT =="
 SOCKS_OK=0
+# Android/Termux chi chay file PIE (ET_DYN). Binary gost release la ET_EXEC
+# (loi "has unexpected e_type: 2") nen khong bao gio chay duoc tren dien thoai.
+# Kiem tra truoc, chay khong duoc thi bo qua luon, dung socks5.py.
+if [ -x bin/gost ] && ! ./bin/gost -V >/dev/null 2>&1; then
+  echo "gost khong chay duoc tren Android (binary khong phai PIE) - bo qua, dung socks5.py"
+  rm -f bin/gost
+fi
 if [ -x bin/gost ]; then
   echo "Thu gost truoc..."
   nohup bin/gost -L "socks5://${USER_ENC}:${PASS_ENC}@127.0.0.1:${SOCKS_PORT}" >logs/gost.log 2>&1 &
